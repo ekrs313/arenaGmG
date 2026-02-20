@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena GMG Zaragoza - Tienda Oficial</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        
+        <header class="main-header">
+            <div class="logo">
+                <h1>ARENA <span>GMG</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="tienda.html" class="active">Tienda</a></li>
+                    <li><a href="eventos.html">Eventos</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="layout-tienda">
+            
+            <section>
+                <p style="color: #60a5fa; margin-bottom: 20px; font-weight: bold;">
+                    🚀 Envío gratuito en Zaragoza capital .
+                </p>
+
+                <div class="productos-grid">
+                    
+                    <article class="producto-card">
+                        <img src="fotos/descarga.png" alt="Ratón Gaming Inalámbrico Pro x Superlight" class="img-producto">
+                        <h3>Ratón Pro X</h3>
+                        <p class="precio">129.99 €</p>
+                        
+                        <div class="controles-compra">
+                            <label for="cant-prod1">Cantidad:</label>
+                            <input type="number" id="cant-prod1" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-primary btn-add-carrito" data-nombre="Ratón Pro X" data-id="prod1">Añadir al carrito</button>
+                        </div>
+                    </article>
+
+                    <article class="producto-card">
+                        <img src="fotos/teclado.png" alt="Teclado Mecánico RGB Switches Rojos" class="img-producto">
+                        <h3>Teclado Mecánico RGB</h3>
+                        <p class="precio">89.50 €</p>
+                        <div class="controles-compra">
+                            <label for="cant-prod2">Cantidad:</label>
+                            <input type="number" id="cant-prod2" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-primary btn-add-carrito" data-nombre="Teclado Mecánico RGB" data-id="prod2">Añadir al carrito</button>
+                        </div>
+                    </article>
+
+                    <article class="producto-card">
+                        <img src="fotos/auriculares.png" alt="Logitech G Astro A50 Gen 5 Auriculares Gaming Inalámbricos Multiplataforma Negros + Estación Base" class="img-producto">
+                        <h3>Logitech G Astro A50 Gen 5 Auriculares Gaming Inalámbricos </h3>
+                        <p class="precio">255.00 €</p>
+                        <div class="controles-compra">
+                            <label for="cant-prod3">Cantidad:</label>
+                            <input type="number" id="cant-prod3" class="input-cantidad" value="1" min="1" max="5">
+                            <button class="btn-primary btn-add-carrito" data-nombre="Camiseta Oficial GMG" data-id="prod3">Añadir al carrito</button>
+                        </div>
+                    </article>
+
+                    <article class="producto-card">
+                        <img src="fotos/silla.png" alt="Silla De Oficina Racing Ignite" class="img-producto">
+                        <h3>Silla Racing Ignite</h3>
+                        <p class="precio">149.90 €</p>
+                        <div class="controles-compra">
+                            <label for="cant-prod4">Cantidad:</label>
+                            <input type="number" id="cant-prod4" class="input-cantidad" value="1" min="1" max="10">
+                            <button class="btn-primary btn-add-carrito" data-nombre="Silla Racing Ignite" data-id="prod4">Añadir al carrito</button>
+                        </div>
+                    </article>
+
+                </div>
+            </section>
+
+            <aside class="carrito-panel">
+                <h3>🛒 Tu Carrito</h3>
+                
+                <div class="carrito-contenido">
+                    <ul id="lista-carrito">
+                        <li class="carrito-vacio">El carrito está vacío.</li>
+                    </ul>
+                </div>
+                
+                <div class=\"carrito-resumen\">
+                    <p>Artículos totales: <span id="total-articulos">0</span></p>
+                    <button class="btn-secondary" id="btn-comprar" style="width: 100%; margin-top: 15px;">Finalizar Compra</button>
+                </div>
+            </aside>
+            
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 Arena GMG E-Sports Zaragoza. Todos los derechos reservados.</p>
+        </footer>
+        
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

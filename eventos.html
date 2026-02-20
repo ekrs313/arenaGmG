@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena GMG Zaragoza - Mis Eventos</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        
+        <header class="main-header">
+            <div class="logo">
+                <h1>ARENA <span>GMG</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="tienda.html">Tienda</a></li>
+                    <li><a href="eventos.html" class="active">Eventos</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="user-banner">
+            <h2>Bienvenido a la sede virtual, <span>ProGamer</span> 🎮</h2>
+            <p>Esta es tu zona privada. Inscríbete a los próximos torneos presenciales en Zaragoza o compite online con el resto de la comunidad.</p>
+        </div>
+
+        <main class="layout-eventos">
+            
+            <section class="eventos-disponibles">
+                <h3 class="section-title">Torneos Disponibles</h3>
+                
+                <article class="evento-card neon-blue">
+                    <div class="evento-info">
+                        <h4>Torneo Valorant 5v5</h4>
+                        <p>📅 Sáb 15 | 📍 Presencial: C.C. Puerto Venecia | 🏆 Premio: 500€</p>
+                    </div>
+                    <button class="btn-apuntar" data-evento="Torneo Valorant 5v5" data-color="neon-blue">Apuntarse</button>
+                </article>
+
+                <article class="evento-card neon-orange">
+                    <div class="evento-info">
+                        <h4>Quedada League of Legends</h4>
+                        <p>📅 Dom 16 | 📍 Online (Servidor EUW) | 🏆 Premio: RP + Skins</p>
+                    </div>
+                    <button class="btn-apuntar" data-evento="Quedada League of Legends" data-color="neon-orange">Apuntarse</button>
+                </article>
+
+                <article class="evento-card neon-green">
+                    <div class="evento-info">
+                        <h4>Clase Magistral CS2</h4>
+                        <p>📅 Mar 18 | 📍 Presencial: Etopia Centro de Arte | 🎓 Entrenador Pro</p>
+                    </div>
+                    <button class="btn-apuntar" data-evento="Clase Magistral CS2" data-color="neon-green">Apuntarse</button>
+                </article>
+
+                <article class="evento-card neon-purple">
+                    <div class="evento-info">
+                        <h4>Torneo Super Smash Bros</h4>
+                        <p>📅 Jue 20 | 📍 Presencial: C. Cívico Delicias | 🏆 Premio: Mando Pro</p>
+                    </div>
+                    <button class="btn-apuntar" data-evento="Torneo Super Smash Bros" data-color="neon-purple">Apuntarse</button>
+                </article>
+            </section>
+
+            <aside class="mis-eventos-panel">
+                <h3 class="section-title">📋 Mi Calendario</h3>
+                
+                <p class="instrucciones-drag">💡 <em>Arrastra los eventos para ordenarlos según tu preferencia.</em></p>
+                
+                <ul id="lista-eventos-usuario">
+                    <li class="evento-vacio">Aún no te has inscrito a ningún torneo.</li>
+                </ul>
+            </aside>
+
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Arena GMG E-Sports Zaragoza. Todos los derechos reservados.</p>
+        </footer>
+        
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

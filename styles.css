@@ -1,0 +1,363 @@
+/* ==========================================================================
+   1. AJUSTES GENERALES (El lienzo de nuestra web)
+   ========================================================================== */
+
+/* Reseteamos los márgenes que traen los navegadores por defecto para que todo cuadre bien */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* El fondo oscuro de toda la web  */
+body {
+    width: 100%;
+    min-height: 100vh;
+    background: #0f172a; 
+    color: #f8fafc;
+}
+
+/* Esta caja invisible centra el contenido de la web y evita que se pegue a los bordes de la pantalla */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ==========================================================================
+   2. CABECERA Y MENÚ DE NAVEGACIÓN
+   ========================================================================== */
+
+/* Usamos Flexbox para separar el logo a la izquierda y el menú a la derecha */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(90deg, #1e293b, #0f172a);
+    padding: 20px 30px;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    border-bottom: 3px solid #3b82f6;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.logo h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #f8fafc;
+}
+
+/* El "GMG" del logo en color azul brillante */
+.logo h1 span {
+    color: #3b82f6;
+    text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+/* Estilos de los enlaces del menú */
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #cbd5e1;
+    font-weight: 700;
+    font-size: 16px;
+    transition: color 0.3s ease, text-shadow 0.3s ease; /* Transición suave requerida para la nota */
+}
+
+/* Efecto al pasar el ratón o cuando estamos en esa página (clase active) */
+nav ul li a:hover, nav ul li a.active {
+    color: #60a5fa;
+    text-shadow: 0 0 8px rgba(96, 165, 250, 0.6);
+}
+
+/* ==========================================================================
+   3. PÁGINA DE INICIO (Home)
+   ========================================================================== */
+
+/* El banner principal enorme que se ve al entrar */
+.hero {
+    background: #1e293b;
+    border-radius: 15px;
+    padding: 60px 40px;
+    text-align: center;
+    margin-bottom: 40px;
+    border: 1px solid #334155;
+    background-image: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+    background-image: linear-gradient(rgba(15, 23, 42, 0.7), rgba(15, 23, 42, 0.9)), url('fotos/15593073342141.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content h2 { font-size: 48px; margin-bottom: 20px; color: #fff; }
+.hero-content p { font-size: 18px; color: #94a3b8; max-width: 800px; margin: 0 auto 30px auto; line-height: 1.6; }
+
+/* Botones genéricos que usaremos por la web */
+.hero-buttons { display: flex; justify-content: center; gap: 20px; }
+
+.btn {
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+.btn:hover { transform: translateY(-3px); } /* El botón se agranda un poco al pasar el ratón */
+
+.btn-primary { background: #3b82f6; color: white; border: 2px solid #3b82f6; }
+.btn-primary:hover { background: #2563eb; box-shadow: 0 0 15px rgba(59, 130, 246, 0.5); }
+
+.btn-secondary { background: transparent; color: #cbd5e1; border: 2px solid #cbd5e1; }
+.btn-secondary:hover { background: #cbd5e1; color: #0f172a; }
+
+/* Las 3 cajas de características de debajo del banner usando CSS Grid */
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 columnas del mismo tamaño */
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.feature-card {
+    background: #1e293b;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+.feature-card:hover { transform: translateY(-10px); }
+.feature-card h3 { margin-bottom: 15px; color: #f8fafc; }
+.feature-card p { color: #94a3b8; font-size: 15px; line-height: 1.5; }
+
+/* Bordes de colores neón para decorar las tarjetas de toda la web */
+.neon-blue { border-top: 4px solid #3b82f6; }
+.neon-orange { border-top: 4px solid #f97316; }
+.neon-purple { border-top: 4px solid #a855f7; }
+.neon-green { border-top: 4px solid #22c55e; }
+
+
+/* ==========================================================================
+   4. PÁGINA DE TIENDA
+   ========================================================================== */
+
+/* Repartimos el espacio: 2 partes para productos, 1 parte para el carrito */
+.layout-tienda {
+    display: grid;
+    grid-template-columns: 2fr 1fr; 
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+/* La cuadrícula  adapta los productos según quepan en la pantalla */
+.productos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+/* Estilo individual de cada producto a la venta */
+.producto-card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.producto-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.2);
+}
+
+.img-producto { width: 100%; height: 200px; object-fit: cover; border-radius: 8px; margin-bottom: 15px; }
+.producto-card h3 { font-size: 18px; color: #f8fafc; margin-bottom: 10px; }
+.precio { font-size: 22px; font-weight: 800; color: #60a5fa; margin-bottom: 15px; }
+
+/* La caja para poner la cantidad de productos */
+.controles-compra { display: flex; flex-direction: column; gap: 10px; }
+.input-cantidad {
+    padding: 8px; border-radius: 5px; border: 1px solid #64748b; background: #0f172a; 
+    color: #fff; text-align: center; width: 60px; margin: 0 auto;
+}
+
+/* El panel lateral del Carrito */
+.carrito-panel {
+    background: #1e293b;
+    border: 2px solid #3b82f6;
+    border-radius: 10px;
+    padding: 25px;
+    height: fit-content;
+    position: sticky; /* el carrito baja contigo al hacer scroll */
+    top: 20px; 
+}
+.carrito-panel h3 { color: #60a5fa; margin-bottom: 20px; border-bottom: 1px solid #334155; padding-bottom: 10px; }
+#lista-carrito { list-style: none; margin-bottom: 20px; min-height: 100px; }
+
+/* Los artículos que se añaden dinámicamente al carrito */
+.carrito-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center; /* Centra el texto y el botón de borrar */
+    padding: 10px 0;
+    border-bottom: 1px dashed #334155;
+    font-size: 14px;
+}
+.carrito-vacio { color: #64748b; font-style: italic; text-align: center; margin-top: 20px; }
+.carrito-resumen { border-top: 2px solid #334155; padding-top: 15px; font-weight: bold; font-size: 18px; }
+#total-articulos { color: #22c55e; }
+
+/* El botón de borrar  del carrito */
+.btn-borrar-item {
+    background: transparent;
+    border: none;
+    color: #ef4444;
+    cursor: pointer;
+    font-size: 16px;
+    padding: 5px;
+    border-radius: 4px;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+.btn-borrar-item:hover { transform: scale(1.1); background: rgba(239, 68, 68, 0.1); }
+
+
+/* ==========================================================================
+   5. PÁGINA DE EVENTOS (Área Privada)
+   ========================================================================== */
+
+/* Mensaje verde de bienvenida  */
+.user-banner {
+    background: #1e293b; padding: 20px 30px; border-radius: 10px; margin-bottom: 30px;
+    border-left: 5px solid #22c55e;
+}
+.user-banner h2 { color: #f8fafc; margin-bottom: 5px; }
+.user-banner h2 span { color: #22c55e; }
+.user-banner p { color: #94a3b8; font-size: 15px; }
+
+.section-title { color: #60a5fa; margin-bottom: 20px; font-size: 22px; border-bottom: 1px solid #334155; padding-bottom: 10px; }
+
+/* Layout de dos columnas para los eventos */
+.layout-eventos { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+
+.eventos-disponibles { display: flex; flex-direction: column; gap: 15px; }
+
+.evento-card {
+    background: #0f172a; border: 1px solid #334155; padding: 20px; border-radius: 8px;
+    display: flex; justify-content: space-between; align-items: center; /* Flexbox para separar texto y botón */
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.evento-card:hover { transform: translateX(5px); box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4); }
+.evento-info h4 { font-size: 18px; color: #f8fafc; margin-bottom: 5px; }
+.evento-info p { font-size: 13px; color: #94a3b8; }
+
+/* Botones especiales de la página de eventos */
+.btn-apuntar {
+    background: transparent; color: #f8fafc; border: 2px solid #64748b;
+    padding: 10px 15px; border-radius: 6px; cursor: pointer; font-weight: bold; transition: all 0.3s ease;
+}
+.evento-card.neon-blue .btn-apuntar:hover { background: #3b82f6; border-color: #3b82f6; }
+.evento-card.neon-orange .btn-apuntar:hover { background: #f97316; border-color: #f97316; }
+.evento-card.neon-green .btn-apuntar:hover { background: #22c55e; border-color: #22c55e; }
+.evento-card.neon-purple .btn-apuntar:hover { background: #a855f7; border-color: #a855f7; }
+
+/* Panel derecho: El calendario personal del usuario */
+.mis-eventos-panel { background: #1e293b; border: 2px solid #3b82f6; border-radius: 10px; padding: 25px; }
+.instrucciones-drag { font-size: 13px; color: #94a3b8; margin-bottom: 15px; }
+#lista-eventos-usuario { list-style: none; min-height: 250px; }
+.evento-vacio { text-align: center; color: #64748b; font-style: italic; margin-top: 30px; }
+
+/* El diseño de los torneos cuando ya te has apuntado */
+.item-evento-registrado {
+    background: #334155; margin-bottom: 10px; padding: 15px; border-radius: 6px;
+    display: flex; justify-content: space-between; align-items: center; color: #f8fafc;
+    cursor: grab; /* El cursor se pone en modo "agarrar" para indicar que se puede mover */
+    border-left: 5px solid #3b82f6; box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+.item-evento-registrado:active { cursor: grabbing; } /* Cursor apretado al arrastrar */
+
+.btn-eliminar { background: #ef4444; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; transition: background 0.3s; }
+.btn-eliminar:hover { background: #dc2626; }
+
+
+/* ==========================================================================
+   6. PÁGINA DE CONTACTO
+   ========================================================================== */
+
+/* Dividimos la pantalla: mitad datos del local, mitad formulario */
+.layout-contacto { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+
+.info-contacto p { color: #94a3b8; margin-bottom: 30px; line-height: 1.6; font-size: 16px; }
+.datos-sede { display: flex; flex-direction: column; gap: 15px; }
+.dato-card { background: #1e293b; padding: 20px; border-radius: 8px; border: 1px solid #334155; }
+.dato-card h3 { font-size: 16px; color: #f8fafc; margin-bottom: 5px; }
+.dato-card p { margin-bottom: 0; color: #cbd5e1; font-size: 14px; }
+
+/* La caja del formulario */
+.formulario-panel {
+    background: #1e293b; padding: 30px; border-radius: 10px;
+    border: 2px solid #3b82f6; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+.formulario-panel h3 { color: #60a5fa; margin-bottom: 25px; font-size: 24px; border-bottom: 1px solid #334155; padding-bottom: 10px; }
+
+/* Estilos de las cajas donde escribe el usuario  */
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; color: #cbd5e1; margin-bottom: 8px; font-weight: bold; font-size: 14px; }
+.form-group .req { color: #ef4444; } /* Asterisco rojo obligatorio */
+
+.icono-ayuda { cursor: help; font-size: 16px; margin-left: 5px; }
+
+.form-group input, .form-group textarea {
+    width: 100%; padding: 12px 15px; background: #0f172a; border: 1px solid #475569;
+    border-radius: 6px; color: #f8fafc; font-size: 15px; transition: border-color 0.3s, box-shadow 0.3s;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* Efecto de brillo cuando estás escribiendo dentro de la caja  */
+.form-group input:focus, .form-group textarea:focus { outline: none; border-color: #3b82f6; box-shadow: 0 0 8px rgba(59, 130, 246, 0.5); }
+::placeholder { color: #64748b; }
+
+
+/* ==========================================================================
+   7. PIE DE PÁGINA (Footer)
+   ========================================================================== */
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #64748b;
+    border-top: 1px solid #334155;
+    margin-top: 40px;
+}
+
+/* ==========================================================================
+   8. DISEÑO RESPONSIVO PARA MÓVILES 
+   ========================================================================== */
+
+/* Cuando la pantalla es más pequeña que 900px, aplicamos estos cambios */
+@media (max-width: 900px) {
+    
+    /* El menú pasa a estar uno debajo del otro */
+    .main-header { flex-direction: column; gap: 20px; }
+    
+    /* Todas las cuadrículas (grids) pasan de 2 o 3 columnas a solo 1 columna */
+    .features, .layout-tienda, .layout-eventos, .layout-contacto {
+        grid-template-columns: 1fr; 
+    }
+
+    /* Ajustamos los tamaños de texto del banner */
+    .hero-content h2 { font-size: 32px; }
+    .hero-buttons { flex-direction: column; }
+    
+    /* El carrito deja de estar fijo y baja normal con la página */
+    .carrito-panel { position: relative; top: 0; }
+    
+    /* Las tarjetas de eventos se apilan */
+    .evento-card { flex-direction: column; text-align: center; gap: 15px; }
+}

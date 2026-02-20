@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arena GMG Zaragoza - Contacto</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/ui-darkness/jquery-ui.css"> 
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        
+        <header class="main-header">
+            <div class="logo">
+                <h1>ARENA <span>GMG</span></h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="tienda.html">Tienda</a></li>
+                    <li><a href="eventos.html">Eventos</a></li>
+                    <li><a href="contacto.html" class="active">Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main class="layout-contacto">
+            
+            <section class="info-contacto">
+                <h2 class="section-title">Hablemos</h2>
+                <p>¿Tienes dudas sobre los torneos locales? ¿Tu equipo quiere unirse a la liga aragonesa? ¿Problemas con un pedido de la tienda? Escríbenos o ven a vernos en persona.</p>
+                
+                <div class="datos-sede">
+                    <article class="dato-card neon-blue">
+                        <h3>📍 Sede Central (Zaragoza)</h3>
+                        <p>Paseo de la Independencia, 50004 Zaragoza</p>
+                    </article>
+                    
+                    <article class="dato-card neon-orange">
+                        <h3>📧 Correo Electrónico</h3>
+                        <p>soporte@arenagmg.es</p>
+                    </article>
+                    
+                    <article class="dato-card neon-purple">
+                        <h3>💬 Discord Oficial</h3>
+                        <p>discord.gg/ArenaGMG_ZGZ</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="formulario-panel">
+                <h3>Envíanos un mensaje</h3>
+                
+                <form id="form-contacto" action="#" method="POST">
+                    
+                    <div class="form-group">
+                        <label for="nombre">Nombre o Nickname: <span class="req">*</span></label>
+                        <input type="text" id="nombre" name="nombre" placeholder="Ej: Faker99" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Correo electrónico: <span class="req">*</span></label>
+                        <input type="email" id="email" name="email" placeholder="tu@email.com" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="juego">Juego Principal: 
+                            <span class="icono-ayuda" title="Empieza a escribir el nombre del juego (Ej: Valorant, League of Legends, CS2...) y te sugeriremos opciones para evitar errores.">ℹ️</span>
+                        </label>
+                        <input type="text" id="juego" name="juego" placeholder="¿A qué juegas?">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="fecha">Fecha preferida para tutoría/prueba en el local:</label>
+                        <input type="text" id="fecha" name="fecha" placeholder="Selecciona una fecha" readonly>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensaje">Tu mensaje: <span class="req">*</span></label>
+                        <textarea id="mensaje" name="mensaje" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary" style="width: 100%;">Enviar Mensaje</button>
+                </form>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>&copy; 2026 Arena GMG E-Sports Zaragoza. Todos los derechos reservados.</p>
+        </footer>
+        
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
